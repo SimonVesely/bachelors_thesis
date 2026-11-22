@@ -17,7 +17,7 @@
 //!             | AUTHOR                           Simon Veselý |
 //!             | LICENSE                               GPL-3.0 |
 //!             | SOURCE  https://github.com/SimonVesely/...    |
-//!             | VERSION                                v0.2.0 |
+//!             | VERSION                      v0.2.0 (cb2b25f) |
 //!             | BUILT WITH                                    |
 //!             | [Rust] [Tokio] [Dioxus] [rustls] [russh] ...  |
 //!             +-----------------------------------------------+
@@ -30,6 +30,7 @@ const GITHUB_URL: &str = "https://github.com/SimonVesely/bachelors_thesis";
 const LICENSE: &str = "GPL-3.0";
 const AUTHOR: &str = "Simon Veselý";
 const VERSION: &str = env!("CARGO_PKG_VERSION");
+const GIT_HASH: &str = env!("FTPEEK_GIT_HASH");
 const BUILT_WITH: [&str; 13] = [
     "Rust",
     "Tokio",
@@ -122,7 +123,7 @@ pub fn AppShell() -> Element {
                         }
                         div { class: "info-modal__row",
                             span { class: "info-modal__label", "Version" }
-                            span { class: "info-modal__value", "v{VERSION}" }
+                            span { class: "info-modal__value", "v{VERSION} ({GIT_HASH})" }
                         }
                         div { class: "info-modal__row info-modal__row--stack",
                             span { class: "info-modal__label", "Built with" }
