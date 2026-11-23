@@ -65,6 +65,7 @@ pub async fn serve_with(
                         continue;
                     }
                 };
+                let _ = stream.set_nodelay(true);
                 let Ok(slot) = slots.clone().try_acquire_owned() else {
                     if !implicit_tls {
                         let _ = stream.write_all(b"421 Too many connections, try again later.\r\n").await;

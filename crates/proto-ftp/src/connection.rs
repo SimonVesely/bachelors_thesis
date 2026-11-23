@@ -50,6 +50,13 @@ const DATA_TIMEOUT: Duration = Duration::from_secs(30);
 const IDLE_TIMEOUT: Duration = Duration::from_secs(300);
 const MAX_LINE: u64 = 4096;
 
+// File <-> data connection copy buffers, allocated per running transfer. Every tokio::fs
+// read/write is one spawn_blocking hop, so bigger buffers = fewer hops. Measured on loopback:
+// download 8 KiB (io::copy) ~220 MB/s, 256 KiB ~1.8 GB/s, larger brings only ~10 % more;
+// upload 16 KiB ~225 MB/s, 256 KiB ~660 MB/s, 1 MiB ~825 MB/s
+const DOWNLOAD_BUFFER: usize = 256 * 1024;
+const UPLOAD_BUFFER: usize = 1024 * 1024;
+
 pub struct DataPorts {
     pub passive_start: u16,
     pub passive_end: u16,
@@ -1137,7 +1144,8 @@ async fn send_file(
     ep: Endpoints,
     file: &mut fs::File,
 ) -> Result<(), TransferError> {
-    let bytes = tokio::io::copy(file, data)
+    let mut file = BufReader::with_capacity(DOWNLOAD_BUFFER, file);
+    let bytes = tokio::io::copy_buf(&mut file, data)
         .await
         .map_err(|e| classify(e, ep.encrypted))?;
     emit_data(
@@ -1180,7 +1188,7 @@ where
     R: AsyncReadExt + Unpin,
     W: AsyncWriteExt + Unpin,
 {
-    let mut buf = vec![0u8; 16 * 1024];
+    let mut buf = vec![0u8; UPLOAD_BUFFER];
     let mut total = 0u64;
     loop {
         let n = match reader.read(&mut buf).await {
