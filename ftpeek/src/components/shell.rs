@@ -4,7 +4,7 @@
 //! - About modal: author, license, source link, crates used; closes on backdrop click, X or Escape
 //! ```text
 //! +-----------------------------------------------------------------------+
-//! | [icon] VUT FEKT — SEMESTER PROJECT — APPLICATION FOR ANALYZING ...    |
+//! | [icon] VUT FEKT — SEMESTRAL THESIS — APPLICATION FOR ANALYZING ...    |
 //! |        FTPeek                                                         |
 //! +-----------------------------------------------------------------------+
 //! |                         Outlet (current route)                        |
@@ -59,7 +59,7 @@ pub fn AppShell() -> Element {
                 header { class: "app-header",
                     div { class: "app-header__mark" }
                     div { class: "app-header__titles",
-                        span { class: "app-header__eyebrow", "VUT FEKT \u{2014} Semester project \u{2014} Application for analyzing the communication of file transfer protocols" }
+                        span { class: "app-header__eyebrow", "VUT FEKT \u{2014} Semestral thesis \u{2014} Application for analyzing the communication of file transfer protocols" }
                         h1 { class: "app-header__title", "FTPeek" }
                     }
                 }
@@ -101,7 +101,7 @@ pub fn AppShell() -> Element {
                         }
                         p { class: "info-modal__desc",
                             "Application for analyzing the communication of file transfer protocols \u{2014} "
-                            "a semester project analyzing FTP, FTPS, TFTP and SFTP client-server "
+                            "a semestral thesis analyzing FTP, FTPS, TFTP and SFTP client-server "
                             "communication, built at VUT FEKT."
                         }
                         div { class: "info-modal__row",
