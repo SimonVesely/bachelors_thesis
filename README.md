@@ -1,4 +1,4 @@
-[![Build](https://github.com/SimonVesely/bachelors_thesis/actions/workflows/build.yml/badge.svg?event=push)](https://github.com/SimonVesely/bachelors_thesis/actions/workflows/build.yml)
+[![Build](https://img.shields.io/github/actions/workflow/status/SimonVesely/bachelors_thesis/build.yml?event=push&label=build)](https://github.com/SimonVesely/bachelors_thesis/actions/workflows/build.yml)
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue)](https://simonvesely.github.io/bachelors_thesis/FTPeek/index.html)
 [![Release](https://img.shields.io/github/v/release/SimonVesely/bachelors_thesis?color=blue)](https://github.com/SimonVesely/bachelors_thesis/releases)
 [![License](https://img.shields.io/github/license/SimonVesely/bachelors_thesis?color=brightgreen)](LICENSE)
@@ -17,14 +17,14 @@ A server-side application for demonstrating and analyzing file-transfer communic
 
 ## Graphical User Interface made with Dioxus
 <p align="center">
-  <img src="ftpeek/assets/preview/preview-ftps-encrypted.png" alt="FTPeek logo" >
+  <img src="ftpeek/assets/preview/ftpeek-demo.gif" alt="FTPeek demo" width="900">
 </p>
 
 ## Scope
 
 This repository is developed in two stages:
 
-- **Semester thesis (current)** — **server only**, for all four protocols.
+- **Semestral thesis (current)** — **server only**, for all four protocols.
   Each server is standalone and interoperates with existing clients
   (FileZilla, curl, lftp, ...) —
   standards-compliant server whose communication can be logged and
@@ -34,7 +34,7 @@ This repository is developed in two stages:
   app with a split client/server view, so both sides of a session can be
   analyzed side by side.
 
-## What it does (semester project)
+## What it does (semestral thesis)
 
 On launch, the user picks which **protocol server** to run (FTP, SFTP, FTPS,
 or TFTP) and a **port**. Any standard client can connect to it. Every command
@@ -117,8 +117,16 @@ For official code documentation view: **[Github Pages Documentation for FTPeek](
 
 ## Building manually on your own machine
 
+Requires [Rust](https://www.rust-lang.org/tools/install) to be installed on your system.
+
 ```
 cargo build --workspace
+cargo run --release -p ftpeek
+```
+
+For development its recommended to use the [Dioxus CLI](https://dioxuslabs.com/learn/0.7/getting_started) instead, which supports hot-reload:
+
+```
 cd ftpeek/
 dx serve
 ```
